@@ -19,14 +19,12 @@ export function isLoggedIn(): boolean {
 }
 
 // ===== HELPER: HEADERS =====
-function authHeaders(): HeadersInit {
+function authHeaders(): Record<string, string> {
   const token = getToken();
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
   };
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
-  }
+  if (token) headers['Authorization'] = `Bearer ${token}`;
   return headers;
 }
 
@@ -38,7 +36,7 @@ export interface LoginResponse {
 
 export interface Item {
   name?: string;
-  Umur?: number;
+  stock?: number;       
   description?: string;
   price?: number;
 }
@@ -68,7 +66,8 @@ export async function login(username: string, password: string): Promise<LoginRe
 
 export async function getMe() {
   const res = await fetch(`${API_URL}/me`, { headers: authHeaders() });
-  if (!res.ok) throw new Error('Token tidak valid');
+  if (res.status === 401) throw new Error('Sesi habis, silakan login ulang');
+  if (!res.ok) throw new Error('Gagal mengambil profil user');
   return res.json();
 }
 
@@ -89,10 +88,11 @@ export async function createItem(itemId: number, item: Item): Promise<ItemRespon
 export async function getItem(itemId: number): Promise<ItemResponse> {
   const res = await fetch(`${API_URL}/items/${itemId}`, {
     method: 'GET',
-    headers: { 'Content-Type': 'application/json' },
+    headers: authHeaders(),         
   });
   if (!res.ok) {
     if (res.status === 404) throw new Error('Item tidak ditemukan');
+    if (res.status === 401) throw new Error('Sesi habis, silakan login ulang');
     throw new Error('Gagal mengambil item');
   }
   return res.json();

@@ -573,7 +573,7 @@ export default function DashboardPage() {
           <div
             className={`group relative overflow-hidden rounded-2xl p-5 shadow-sm border text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg ${
               apiConnected
-                ? 'border-emerald-200/60 dark:border-emerald-900/40 bg-linear-to-br from-emerald-500 via-teal-600 to-cyan-600 dark:from-emerald-600 dark:via-teal-700 dark:to-cyan-800'
+                ? 'border-emerald-200/60 dark:border-emerald-900/40 bg-linear-to-br from-green-400 via-emerald-500 to-teal-500 dark:from-green-600 dark:via-emerald-700 dark:to-teal-800'
                 : 'border-red-200/60 dark:border-red-900/40 bg-linear-to-br from-red-500 via-rose-600 to-pink-600 dark:from-red-600 dark:via-rose-700 dark:to-pink-800'
             }`}
           >

@@ -51,18 +51,28 @@ export interface ItemResponse {
 }
 
 // ===== AUTH =====
-export async function login(username: string, password: string): Promise<LoginResponse> {
-  const res = await fetch(`${API_URL}/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password }),
+
+export async function login(username: string, password: string) {
+  const response = await fetch("http://localhost:8000/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      username: username,
+      password: password,
+    }),
   });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: 'Login gagal' }));
-    throw new Error(err.detail || 'Username atau password salah');
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.detail || "Login gagal");
   }
-  const data = await res.json();
-  setToken(data.access_token);
+
+  // Simpan JWT dari FastAPI
+  localStorage.setItem("access_token", data.access_token);
+
   return data;
 }
 

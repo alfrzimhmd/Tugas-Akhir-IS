@@ -52,7 +52,7 @@ security = HTTPBearer()
 # ==================== MODEL DATA ====================
 class Item(BaseModel):
     name: Optional[str] = None
-    Umur: Optional[int] = None
+    stock: Optional[int] = None
     description: Optional[str] = None
     price: Optional[float] = None
 
